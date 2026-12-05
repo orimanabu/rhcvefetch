@@ -114,7 +114,7 @@
         version    : "1.5.32",
         builddate  : "Tue Nov 24 2026 17:00:23 GMT+0000 (Coordinated Universal Time)",
         deploydate : "Tuesday, 24-Nov-2026 17:00:31 UTC",
-        fetchdate  : "Saturday, 05-Dec-2026 22:00:35 UTC",
+        fetchdate  : "Saturday, 05-Dec-2026 22:45:39 UTC",
         primer     : {}
       };
       var w=Object.defineProperty;var c=(t,o)=>()=>(t&&(o=t(t=0)),o);var y=(t,o)=>{for(var n in o)w(t,n,{get:o[n],enumerable:!0})};var e=c(()=>{});var a=c(()=>{e()});var u={};y(u,{loginIfSessionExists:()=>R});function R(){let t=!/\/logout.*/.test(location.pathname),o=window.portal.host===location.origin,n=document.cookie.indexOf("rh_sso_session")>=0,s=!(document.cookie.indexOf("rh_jwt")>=0);if(t&&o&&n&&s){let l=encodeURIComponent(window.location.href);window.location.assign(`/login?redirectTo=${l}`)}}var g=c(()=>{e();a()});e();e();var p=Symbol.for("primer.customElements.definePatched"),r=customElements;if(!r[p]){let t=CustomElementRegistry.prototype.define;r.define=function(n,s,l){r.get(n)?console.warn(`Execution skipped: ${n} is already registered.`):t.call(r,n,s,l)},r[p]=!0}e();a();var E="cp_primer_global_ready",_=!1;function m(){return new Promise(t=>{_?t(window.portal.primer):window.addEventListener(E,()=>{t(window.portal.primer)})})}e();var h=!0;a();window.portal.primer.onReady=m;h&&Promise.resolve().then(()=>(g(),u)).then(({loginIfSessionExists:t})=>{t()});function d(t){let o=t.toLowerCase();return["zh_cn","zh_hans","zh-cn","zh-hans"].includes(o)?"zh-hans":["en","fr","ko","ja"].includes(o)?o:null}function b(){let t=location.pathname.match(/\/([a-z]{2}(?:[_-][a-zA-Z]+)?)(?=\/|$)/i);return t?d(t[1]):null}function k(){let t=document.cookie.match(/(?:^|;\s*)rh_locale=([^;]+)/);return t?d(t[1]):null}var f=window.portal.lang??"",v=d(f)??f,L=b()||k()||v||"en";document.documentElement.setAttribute("lang",L);
@@ -1036,7 +1036,7 @@
             <div class="published-date">
                                                                     <span>Public Date: <pfe-datetime id="simpleUnixtime" timestamp="1792022400" type="local" day="numeric" month="long" year="numeric" hour="2-digit" minute="2-digit" locale="en"> October 30, 2026, 16:03</pfe-datetime></span>
                                                               <br>
-              <span>Updated <pfe-datetime id="simpleUnixtime" timestamp="1794443244" type="local" day="numeric" month="long" year="numeric" hour="2-digit" minute="2-digit" locale="en"> November 11, 2026, 19:27</pfe-datetime></span>
+              <span>Updated <pfe-datetime id="simpleUnixtime" timestamp="1796511407" type="local" day="numeric" month="long" year="numeric" hour="2-digit" minute="2-digit" locale="en"> December 5, 2026, 17:56</pfe-datetime></span>
             </div>
             <div class="row">
               <div class="bulletins-vote-feedback">
@@ -1052,11 +1052,11 @@
 
                             <div class="pfe-l-grid pfe-m-gutters push-top">
                                   <div id="stat-card-status" class="stat-card-left pfe-m-6-col-on-md pfe-m-4-col-on-lg">
-                                          <span class="stat-number rh-vulnerability-static__impact-stat rh-vulnerability-static__status-ongoing">
-                          <pfe-icon icon="rh-icon-update" pfe-size="lg" aria-hidden="true"></pfe-icon>
+                                          <span class="stat-number rh-vulnerability-static__impact-stat rh-vulnerability-static__status-resolved">
+                          <pfe-icon icon="rh-icon-yes" pfe-size="lg" aria-hidden="true"></pfe-icon>
                         </span>
                                         <span class="stat-title white">
-                        Ongoing
+                        Resolved
                         <span class="stat-subtitle">Status</span>
                       </span>
                   </div>
@@ -1078,10 +1078,9 @@
     <div class="row">
             <div class="vulnerability__body">
             <div><h2>Executive Summary</h2>
-<p>This vulnerability is tracked as <a href="https://access.redhat.com/security/cve/CVE-2026-98432">CVE-2026-98432</a> and has been rated with a severity impact of <a href="https://access.redhat.com/security/updates/classification">Critical</a>. Red Hat is expediting the release of fixes.</p>
+<p>This vulnerability is tracked as <a href="https://access.redhat.com/security/cve/CVE-2026-98432">CVE-2026-98432</a> and has been rated with a severity impact of <a href="https://access.redhat.com/security/updates/classification">Critical</a>. Red Hat has released fixes for all affected products.</p>
 <p>A use-after-free vulnerability was found in the Linux kernel's IPv4 networking subsystem. A remote, unauthenticated attacker could exploit a race condition during TCP connection request processing to trigger remote code execution. The flaw arises when socket options are freed while still being accessed by a concurrent operation, such as a retransmitted connection request or a socket migration. Exploitation requires precise timing of network requests but does not require any privileges or user interaction.</p>
 <p>This vulnerability affects any system running a vulnerable kernel version with IPv4 TCP networking enabled. Since TCP is fundamental to nearly all networked services, the affected surface is broad. Systems accepting inbound TCP connections are most directly exposed. The vulnerability exists in the IPv4 TCP stack itself. While disabling MPTCP may reduce exposure in some configurations, it is not a complete mitigation. Red Hat Enterprise Linux, which disables MPTCP in its default configuration, is still vulnerable.</p>
-<p>The investigation is ongoing and this bulletin will be updated as new information emerges. Log in with your Red Hat account, then click the "Follow" button below to be notified of changes to this bulletin.</p>
 <h2>Affected Products</h2>
 <p>The following Red Hat product versions are directly affected:</p>
 <ul>
@@ -1094,7 +1093,7 @@
 <p><em>Please ensure that the underlying Red Hat Enterprise Linux kernel is current in these product environments.</em></p>
 <h2>Mitigation</h2>
 <h3>Overall Guidance</h3>
-<p>Filtering the affected network traffic can reduce the exposure of the vulnerable code path, but it may disrupt necessary workloads and is not a substitute for patching. Applying kernel security updates as they become available is the only complete solution, and customers are strongly recommended to update as soon as fixes are released.</p>
+<p>Filtering the affected network traffic can reduce the exposure of the vulnerable code path, but it may disrupt necessary workloads and is not a substitute for patching. Applying kernel security updates is the only complete solution, and customers are strongly recommended to apply the available updates immediately.</p>
 <h3>Filter Incoming IPv4 Packets Containing IP Options</h3>
 <p>The following nftables table drops incoming IPv4 TCP packets that contain IP options, which reduces exposure to this vulnerability but cannot fully prevent it. Ordinary application traffic is generally expected to remain unaffected, because standard TCP options are carried in the TCP header and continue to be permitted.</p>
 <p><strong>Warning:</strong>  Review this rule against your own traffic, network configuration, and operational requirements, and test it in a non-production environment before deploying it.</p>
